@@ -1,0 +1,30 @@
+name: Build Gmail Multi EXE
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extract source
+        shell: pwsh
+        run: Expand-Archive -Path gmail-multi.zip -DestinationPath app-src -Force
+      - name: Install dependencies
+        working-directory: app-src/gmail-multi
+        run: npm install --no-audit --no-fund
+      - name: Build portable exe
+        working-directory: app-src/gmail-multi
+        run: npx electron-builder --win portable --x64
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gmail-Multi-exe
+          path: app-src/gmail-multi/dist/Gmail-Multi.exe
