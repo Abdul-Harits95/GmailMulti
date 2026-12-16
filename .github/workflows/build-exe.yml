@@ -20,11 +20,11 @@ jobs:
       - name: Install dependencies
         working-directory: app-src/gmail-multi
         run: npm install --no-audit --no-fund
-      - name: Build portable exe
+      - name: Build installer exe
         working-directory: app-src/gmail-multi
-        run: npx electron-builder --win portable --x64
-      - name: Upload exe
+        run: npx electron-builder --win nsis --x64
+      - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: Gmail-Multi-exe
-          path: app-src/gmail-multi/dist/Gmail-Multi.exe
+          name: Gmail-Multi-installer
+          path: app-src/gmail-multi/dist/*.exe
